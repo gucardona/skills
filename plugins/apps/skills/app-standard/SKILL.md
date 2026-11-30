@@ -63,6 +63,7 @@ Read the reference file for the area you are working on before writing code ther
 | App | URL | Port | Repo |
 |---|---|---|---|
 | gastos | `https://gastos.<domain>` | 8000 | github.com/gucardona/gastos.app |
+| ofertas | `https://ofertas.<domain>` | 8001 (internal listener 8101) | github.com/gucardona/ofertas.app |
 
 The tools site that links them does not exist yet; when it does, add a row for it and say here how to add a link.
 
@@ -75,6 +76,7 @@ The tools site that links them does not exist yet; when it does, add a row for i
 ## Rules that hold in every app
 
 - **superpowers and ponytail are on in every app.** The repo commits `.claude/settings.json` with `"enabledPlugins": {"superpowers@claude-plugins-official": true, "ponytail@ponytail": true}` and the ponytail marketplace under `extraKnownMarketplaces` (the exact file is in the AGENTS.md of github.com/gucardona/skills), and its `AGENTS.md` says so: superpowers for the process (design doc, plan, tests first, verification, review), ponytail for the size of each change.
+- **Claude in the background goes through Claude Code, not an API key**, when the app judges or classifies things in batches: follow the `claude-code-worker` skill (ofertas.app is its reference).
 - **Work goes through the `workflow` plugin.** Its `dev-workflow` skill sizes each change and says which reviewer agents run (architect, security, QA, UX).
 - **Every app has the full pipeline from its first commit**, the same as gastos: `.github/workflows/ci.yml` with backend, lint, zizmor, vuln, web and e2e jobs, plus `codeql.yml`, on every push and PR, then build and the automatic deploy of `master` with healthz, rollback and the public URL smoke test ([references/ops.md](references/ops.md)). An app without it is not ready for its first PR; do not deploy by hand.
 - **Production data is never reset.** Schema changes are new migration files that only add; never edit `schema.sql` or a published migration; every migration gets its rollback documented and tested ([references/backend.md](references/backend.md)).
