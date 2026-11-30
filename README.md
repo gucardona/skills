@@ -9,7 +9,7 @@ Gustavo's personal skills and agents for Claude Code (and other agents that foll
 | Plugin | What it has | What for |
 |---|---|---|
 | `workflow` | the `dev-workflow` skill; agents `architect`, `security`, `qa`, `ux` (read-only reviewers), `implementer`, `scout`, `log-reader`, `doc-reader` | How work is done: an Opus orchestrator, fresh read-only reviewers, Sonnet implementers and Haiku readers, sized by the change. Installs superpowers, ponytail, humanizer and i-have-adhd with it. |
-| `apps` | the `app-standard` skill | The standard of Gustavo's web apps, with [gastos.app](https://github.com/gucardona/gastos.app) as the reference: stack, layout, UI, UX, copy, tests, security, CI/CD and deploy. Loads by itself when creating or changing one of those apps. Installs `workflow` with it. |
+| `apps` | the `app-standard` and `claude-code-worker` skills | The standard of Gustavo's web apps, with [gastos.app](https://github.com/gucardona/gastos.app) as the reference: stack, layout, UI, UX, copy, tests, security, CI/CD and deploy. Loads by itself when creating or changing one of those apps. `claude-code-worker` is how an app uses Claude in the background through the Claude Code login of the plan, with no API key. Installs `workflow` with it. |
 
 ## Install
 
