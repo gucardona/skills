@@ -41,20 +41,48 @@ Caddy  <app>.<domain> { respond /internal/* 404; reverse_proxy 127.0.0.1:80xx }
 |---|---|
 | Background judgments in batches: classify, deduplicate, score, extract fields, summarize | Interactive features where a person waits for the answer (chat, autocomplete): use the API with a key (gastos' assistant does) |
 | Latency of minutes is fine | Anything that must answer in seconds |
-| Tens of calls a day | Thousands of calls a day: the plan's credit runs out |
+| Tens of calls a day | Thousands of calls a day: they eat the plan's usage limits |
+| An app only Gustavo uses | An app other people use: the plan login is his; use an API key (see the terms below) |
 | The answer fits a closed vocabulary or a strict JSON shape | Free text that will be shown to people or stored as is |
 
-## Billing and limits
+## Usage, billing and the terms
 
-- Since **15 Jun 2026**, `claude -p` and the Agent SDK draw from the plan's **monthly automation credit**, not from
-  the chat limits (Pro has the smallest credit, Max more). Interactive Claude Code and claude.ai keep their own limits.
-  Check the current numbers in the account settings; they change.
-- Keep the spend predictable: **batch** (up to 50 items per call in ofertas), run **only when there is work** (an
-  empty queue ends the pass before calling Claude), and keep a **daily cap** of calls in the app's database
-  (`OFERTAS_REVIEW_DAILY_CAP`, default 60). Show the count to the person (ofertas: Ajustes, "Claude hoje: 12 de 60
-  consultas").
-- When the credit is gone, `claude -p` answers with `is_error: true`; the worker returns an error, the items stay
-  pending and are issued again later.
+**What it costs.** A `claude -p` run signed in with a plan draws from the plan's **usage limits**, the same ones
+Gustavo's chat and interactive Claude Code use. There is no separate credit for it: a separate monthly credit for
+`claude -p` and the Agent SDK was announced for 15 Jun 2026 and paused that same day; the monthly API credits added
+on 7 Oct 2026 cover Max, Ultra and Team, and only runs with an API key (Anthropic help center, article 15036540,
+read on 30 Nov 2026). So every call competes with Gustavo's own use. Keep it small:
+
+- **batch** (up to 50 items per call in ofertas), and run **only when there is work**: an empty queue ends the pass
+  before calling Claude;
+- a **daily cap** of calls in the app's database (`OFERTAS_REVIEW_DAILY_CAP`, default 60), shown to the person
+  (ofertas, Ajustes: "Claude hoje: 12 de 60 consultas");
+- when the plan's limit is reached, `claude -p` answers with `is_error: true`; the worker returns an error, the items
+  stay pending and are issued again later.
+
+**What the terms say** (read on 30 Nov 2026):
+
+- Consumer Terms (effective 8 Oct 2025), section 3, item 7: users may not access the services "through automated or
+  non-human means, whether through a bot, script, or otherwise", "except when you are accessing our Services via an
+  Anthropic API Key or where we otherwise explicitly permit it".
+- Claude Code legal page: OAuth (the plan login) "is designed to support ordinary use of Claude Code"; "developers
+  building products or services … should use API key authentication"; routing requests "through Free, Pro, Max, or
+  Ultra plan credentials on behalf of their users" is not permitted.
+
+A timer that runs `claude -p` on the plan login is at best a gray area under these terms, and the risk falls on
+Gustavo's own Claude account. **Gustavo decided on 30 Nov 2026 to accept it for his own single-user apps** (ofertas
+first). Hold these limits:
+
+- only for an app that Gustavo alone uses; **never** for an app other people use, which would route their requests
+  through his plan;
+- low volume, with the daily cap;
+- say so in the app's `docs/security.md` and `docs/decisions.md`.
+
+**The compliant switch changes only the env file.** `claude -p` uses an API key when `ANTHROPIC_API_KEY` is set, under
+the Commercial Terms and billed to the Anthropic Console account: put the key in `/etc/<app>/review.env` (root, 600),
+add `--model haiku` (or the smallest current model) to the arguments if the task allows, and run
+`sudo -u <app>-review -H claude auth logout`. Set a monthly spend limit in the Console. Use this path for any app that
+is not Gustavo's alone, or whenever Gustavo prefers no risk on his account.
 
 ## The rules
 
@@ -108,4 +136,5 @@ production and their fixes are in [references/troubleshooting.md](references/tro
 | Run in the repository folder | An empty temp dir: the repo's `.claude/settings.json` and CLAUDE.md would load (Claude Code even warns about missing plugins) |
 | Store Claude's explanation to show it | A closed value per item; show your own copy for each value |
 | One call per item | One call per batch (≤50), only when the queue is not empty |
-| No cap "since it is the plan" | A daily cap in the DB and a visible counter; the automation credit is monthly and shared |
+| No cap "since it is the plan" | A daily cap in the DB and a visible counter; every call comes out of the same limits as Gustavo's chat |
+| Use the plan login for an app other people use | An API key in the env file; the plan login is only for Gustavo's own single-user apps |
