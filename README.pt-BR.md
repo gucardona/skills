@@ -38,3 +38,7 @@ Como o repositório é organizado, e as regras para escrever uma skill ou um age
 npm test
 npm run validate
 ```
+
+## Licença
+
+MIT. Vale só para este repositório; os apps que as skills descrevem têm as próprias licenças.

@@ -38,3 +38,7 @@ How the repository is organized, and the rules for writing a skill or an agent, 
 npm test
 npm run validate
 ```
+
+## License
+
+MIT. It covers this repository only; the apps the skills describe keep their own licenses.
