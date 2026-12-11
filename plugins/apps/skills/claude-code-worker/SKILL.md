@@ -42,7 +42,7 @@ Caddy  <app>.<domain> { respond /internal/* 404; reverse_proxy 127.0.0.1:80xx }
 | Background judgments in batches: classify, deduplicate, score, extract fields, summarize | Interactive features where a person waits for the answer (chat, autocomplete): use the API with a key (gastos' assistant does) |
 | Latency of minutes is fine | Anything that must answer in seconds |
 | Tens of calls a day | Thousands of calls a day: they eat the plan's usage limits |
-| An app only Gustavo uses | An app other people use: the plan login is his; use an API key (see the terms below) |
+| An app Gustavo owns, used by Gustavo and by people Gustavo invites by hand | An app open to the public, or to people Gustavo did not invite: use an API key (see the terms below) |
 | The answer fits a closed vocabulary or a strict JSON shape | Free text that will be shown to people or stored as is |
 
 ## Usage, billing and the terms
@@ -70,19 +70,23 @@ read on 30 Nov 2026). So every call competes with Gustavo's own use. Keep it sma
   Ultra plan credentials on behalf of their users" is not permitted.
 
 A timer that runs `claude -p` on the plan login is at best a gray area under these terms, and the risk falls on
-Gustavo's own Claude account. **Gustavo decided on 30 Nov 2026 to accept it for his own single-user apps** (ofertas
-first). Hold these limits:
+Gustavo's own Claude account. Gustavo accepted it twice: **on 30 Nov 2026 for apps only Gustavo uses** (ofertas
+first), and **on 1 Dec 2026 for the people Gustavo invites to ofertas**. The second case is the one the Claude Code
+legal page above calls not permitted: those people's requests go through Gustavo's plan. It is a decision about
+risk, not a permission. Hold these limits:
 
-- only for an app that Gustavo alone uses; **never** for an app other people use, which would route their requests
-  through his plan;
-- low volume, with the daily cap;
-- say so in the app's `docs/security.md` and `docs/decisions.md`.
+- only for an app Gustavo owns, where every person was invited by hand (ofertas: a code made on the server, single
+  use); **never** for an open sign-up, which would route strangers' requests through the plan;
+- low volume, with one daily cap shared by everybody (ofertas: 60 calls a day), and a limit on what one person can
+  queue (ofertas: 30 topics each). A per-person share of the cap is not built: one person can still use it up;
+- say so in the app's `docs/security.md` and `docs/decisions.md`, with the date.
 
 **The compliant switch changes only the env file.** `claude -p` uses an API key when `ANTHROPIC_API_KEY` is set, under
 the Commercial Terms and billed to the Anthropic Console account: put the key in `/etc/<app>/review.env` (root, 600),
 add `--model haiku` (or the smallest current model) to the arguments if the task allows, and run
 `sudo -u <app>-review -H claude auth logout`. Set a monthly spend limit in the Console. Use this path for any app that
-is not Gustavo's alone, or whenever Gustavo prefers no risk on his account.
+is open to the public, or whenever Gustavo prefers no risk on his account. Nothing in the app changes: ofertas moves
+to a key by editing its env file only.
 
 ## The rules
 
@@ -137,4 +141,4 @@ production and their fixes are in [references/troubleshooting.md](references/tro
 | Store Claude's explanation to show it | A closed value per item; show your own copy for each value |
 | One call per item | One call per batch (≤50), only when the queue is not empty |
 | No cap "since it is the plan" | A daily cap in the DB and a visible counter; every call comes out of the same limits as Gustavo's chat |
-| Use the plan login for an app other people use | An API key in the env file; the plan login is only for Gustavo's own single-user apps |
+| Use the plan login for an app with an open sign-up | An API key in the env file; the plan login covers Gustavo's own apps and the people Gustavo invites by hand (decision of 1 Dec 2026) |
