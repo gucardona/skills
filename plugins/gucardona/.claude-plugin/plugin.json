@@ -1,0 +1,12 @@
+{
+  "name": "gucardona",
+  "version": "2.0.0",
+  "description": "Gustavo's skills and agents: the development workflow (orchestrator, read-only reviewers, Sonnet implementer, Haiku readers) and the standard of his web apps",
+  "author": { "name": "gucardona" },
+  "dependencies": [
+    "superpowers@claude-plugins-official",
+    "ponytail@ponytail",
+    "humanizer@humanizer",
+    "i-have-adhd@i-have-adhd"
+  ]
+}

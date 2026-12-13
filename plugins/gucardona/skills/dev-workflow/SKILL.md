@@ -16,14 +16,14 @@ The process comes from superpowers (brainstorming, writing-plans, test-driven-de
 | Agent | Model | Can edit | Use for |
 |---|---|---|---|
 | orchestrator (main session) | Opus | yes | talking to Gustavo, design, plan, rulings, commit and PR text, small changes |
-| `workflow:implementer` | Sonnet | yes | one task of an approved plan, test first |
-| `workflow:architect` | Opus | no | structure, boundaries, data, size |
-| `workflow:security` | Opus | no | auth, input, secrets, supply chain |
-| `workflow:qa` | Opus | no | test coverage, edge cases, flaky tests |
-| `workflow:ux` | Sonnet | no | flows, pt-BR copy, states, accessibility |
-| `workflow:scout` | Haiku | no | finding code when only the answer matters |
-| `workflow:log-reader` | Haiku | no | long logs and CI output saved to a file |
-| `workflow:doc-reader` | Haiku | no | one question answered from docs |
+| `gucardona:implementer` | Sonnet | yes | one task of an approved plan, test first |
+| `gucardona:architect` | Opus | no | structure, boundaries, data, size |
+| `gucardona:security` | Opus | no | auth, input, secrets, supply chain |
+| `gucardona:qa` | Opus | no | test coverage, edge cases, flaky tests |
+| `gucardona:ux` | Sonnet | no | flows, pt-BR copy, states, accessibility |
+| `gucardona:scout` | Haiku | no | finding code when only the answer matters |
+| `gucardona:log-reader` | Haiku | no | long logs and CI output saved to a file |
+| `gucardona:doc-reader` | Haiku | no | one question answered from docs |
 
 Implementers start on Sonnet. A task that fails twice on Sonnet goes to an implementer on Opus (`model: opus` in the Agent call), with the two failures in the prompt.
 
@@ -53,7 +53,7 @@ Reviewers run in parallel, in one message, each with a short prompt: the issue n
 - Give each agent the path to the design, plan or diff, never the whole conversation.
 - Do not spawn an agent for what one Grep answers.
 - No agent teams: they cost several times more than one orchestrator with subagents.
-- The built-in Explore agent runs on the session's model. A plugin cannot change that. To run it on Haiku, copy [assets/Explore.md](assets/Explore.md) to `~/.claude/agents/Explore.md` once per machine, or use `workflow:scout`.
+- The built-in Explore agent runs on the session's model. A plugin cannot change that. To run it on Haiku, copy [assets/Explore.md](assets/Explore.md) to `~/.claude/agents/Explore.md` once per machine, or use `gucardona:scout`.
 - Check what a session spent with `/usage`.
 
 ## Common mistakes
