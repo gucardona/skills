@@ -4,12 +4,16 @@
 
 Gustavo's personal skills and agents for Claude Code (and other agents that follow the [Agent Skills](https://agentskills.io/specification) spec), published as a plugin marketplace.
 
-## Plugins
+## Plugin
 
-| Plugin | What it has | What for |
-|---|---|---|
-| `workflow` | the `dev-workflow` skill; agents `architect`, `security`, `qa`, `ux` (read-only reviewers), `implementer`, `scout`, `log-reader`, `doc-reader` | How work is done: an Opus orchestrator, fresh read-only reviewers, Sonnet implementers and Haiku readers, sized by the change. Installs superpowers, ponytail, humanizer and i-have-adhd with it. |
-| `apps` | the `app-standard` and `claude-code-worker` skills | The standard of Gustavo's web apps, with [gastos.app](https://github.com/gucardona/gastos.app) as the reference: stack, layout, UI, UX, copy, tests, security, CI/CD and deploy. Loads by itself when creating or changing one of those apps. `claude-code-worker` is how an app uses Claude in the background through the Claude Code login of the plan, with no API key. Installs `workflow` with it. |
+One plugin, `gucardona`, so every skill and agent shows up as `gucardona:<name>`.
+
+| Skill or agent | What for |
+|---|---|
+| `gucardona:dev-workflow` and the agents `architect`, `security`, `qa`, `ux` (read-only reviewers), `implementer`, `scout`, `log-reader`, `doc-reader` | How work is done: an Opus orchestrator, fresh read-only reviewers, Sonnet implementers and Haiku readers, sized by the change. |
+| `gucardona:app-standard`, `gucardona:claude-code-worker` | The standard of Gustavo's web apps, with [gastos.app](https://github.com/gucardona/gastos.app) as the reference: stack, layout, UI, UX, copy, tests, security, CI/CD and deploy. Loads by itself when creating or changing one of those apps. `claude-code-worker` is how an app uses Claude in the background through the Claude Code login of the plan, with no API key. |
+
+Installing it also installs superpowers, ponytail, humanizer and i-have-adhd.
 
 ## Install
 
@@ -17,12 +21,12 @@ In Claude Code:
 
 ```text
 /plugin marketplace add gucardona/skills
-/plugin install apps@gucardona-skills
+/plugin install gucardona@gucardona-skills
 ```
 
-Installing `apps` also installs `workflow` and its dependencies. The repository is private, so Claude Code uses the machine's git credentials. If `add` fails, run `gh auth login` and `gh auth setup-git` once.
+The repository is private, so Claude Code uses the machine's git credentials. If `add` fails, run `gh auth login` and `gh auth setup-git` once.
 
-To run the built-in Explore agent on Haiku as well, copy `plugins/workflow/skills/dev-workflow/assets/Explore.md` to `~/.claude/agents/Explore.md`.
+To run the built-in Explore agent on Haiku as well, copy `plugins/gucardona/skills/dev-workflow/assets/Explore.md` to `~/.claude/agents/Explore.md`.
 
 ## Update
 
