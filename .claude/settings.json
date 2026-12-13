@@ -1,9 +1,21 @@
 {
   "extraKnownMarketplaces": {
-    "ponytail": { "source": { "source": "git", "url": "https://github.com/dietrichgebert/ponytail.git" } }
+    "ponytail": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/dietrichgebert/ponytail.git"
+      }
+    },
+    "gucardona-skills": {
+      "source": {
+        "source": "github",
+        "repo": "gucardona/skills"
+      }
+    }
   },
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "gucardona@gucardona-skills": true
   }
 }
