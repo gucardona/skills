@@ -6,7 +6,7 @@ Reference: `.github/workflows/ci.yml`, `deploy/`, `scripts/`, `docs/ops/` and `w
 
 | | gastos (reference) | a new app `<app>` |
 |---|---|---|
-| Public URL | `https://gastos.<domain>` | `https://<app>.<domain>` |
+| Public URL | `https://gastos.gupa.dev` | `https://<app>.gupa.dev` |
 | Port on 127.0.0.1 | 8000 | the next one not in the "Apps in the family" table of SKILL.md (8001, 8002…); Gustavo confirms it on the VPS with `ss -ltnp`, then add the row |
 | Binary / Go module | `gastos` | `<app>` |
 | systemd unit | `gastos@.service` (instance `production`) | `<app>@.service` |
@@ -54,7 +54,7 @@ On every push and PR: `backend` (gofmt, vet, race tests), `lint` (golangci-lint,
 
 - `remote-deploy.sh <env> <sha> <port>`: atomically repoints `current` to the release, restarts `<app>@<env>`, polls `http://127.0.0.1:<port>/healthz` for 10 s, keeps the 5 newest releases, and rolls back to the previous release if healthz fails.
 - systemd unit (copy `deploy/gastos@.service`): `User=<app>`, `EnvironmentFile=/etc/<app>/%i.env`, `ExecStart=/opt/<app>/%i/current/<app>`, `Restart=on-failure`, and the hardening block (`NoNewPrivileges`, `ProtectSystem=strict`, `ProtectHome`, `ReadWritePaths=/var/lib/<app>/%i`, `PrivateTmp`, `PrivateDevices`, `ProtectKernel*`, `RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX`, `CapabilityBoundingSet=`, `SystemCallFilter=@system-service`, `LockPersonality`, `RestrictNamespaces`).
-- Caddy (HTTPS automatic): `<app>.<domain> { reverse_proxy 127.0.0.1:<port> }`.
+- Caddy (HTTPS automatic): `<app>.gupa.dev { reverse_proxy 127.0.0.1:<port> }`.
 - `deploy` may only restart that service: `/etc/sudoers.d/<app>-deploy` with `deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart <app>@production` (check with `visudo -c`). Gustavo runs the one-time root setup from `docs/ops/vdi-setup.md`; write the steps down, never run root commands on the server.
 - Backups: daily local copy by the app; off-site encrypted copy by a separate timer (`docs/ops/backup.md`).
 
@@ -80,5 +80,5 @@ When a repo's CI changes job names, change the profile in the script, run `check
 - Branch from an updated `master`: `feat/<topic>`, `fix/<topic>`, `chore/…`, `docs/…`. Never commit to `master`.
 - Commits in English, Conventional style, subject in lower case describing the effect for the person: `feat: warn before adding a duplicate of the last transaction`, `fix(web): …`, `test(e2e): …`. The body says why and ends with `Refs #N` and the Co-Authored-By trailer the harness gives.
 - PR title in English; the body follows `.github/pull_request_template.md`: `Closes #N`, what changes, why, how it was tested (each suite and its result), risk (migration and rollback, auth or money, screenshots). End with the harness's attribution line.
-- An agent opens every PR as a **draft** (`draft: true`) and takes it out of draft only after Gustavo approves it in chat. Ready for review is the approval to merge. Where the repo has an auto-merge workflow, leaving draft turns auto-merge on and the PR merges by itself once the required checks pass; otherwise merge with a merge commit (`gh pr merge N --merge`) after CI is green and that approval. Then watch the master run to the end and check `curl https://<app>.<domain>/healthz` → `ok`, and tell Gustavo what to try.
+- An agent opens every PR as a **draft** (`draft: true`) and takes it out of draft only after Gustavo approves it in chat. Ready for review is the approval to merge. Where the repo has an auto-merge workflow, leaving draft turns auto-merge on and the PR merges by itself once the required checks pass; otherwise merge with a merge commit (`gh pr merge N --merge`) after CI is green and that approval. Then watch the master run to the end and check `curl https://<app>.gupa.dev/healthz` → `ok`, and tell Gustavo what to try.
 - Specs and plans in English under `docs/superpowers/specs/` and `docs/superpowers/plans/` (`YYYY-MM-DD-<topic>…md`), committed, and each lasting decision gets a line in `docs/decisions.md`.

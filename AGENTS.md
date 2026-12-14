@@ -40,7 +40,7 @@ plugins/<plugin>/
 scripts/validate.mjs                checks everything below; scripts/validate.test.mjs tests the checker
 ```
 
-There is one plugin, `gucardona`, on purpose: Claude Code names every skill and agent `<plugin>:<name>`, so Gustavo's all read `gucardona:<name>`. Add new skills and agents to it; do not split it into several plugins. A dependency on a plugin from another marketplace needs that marketplace in `allowCrossMarketplaceDependenciesOn` in `marketplace.json`. Never write the apps' domain name in this repo: it may change, and the skills read it from the gastos.app repo.
+There is one plugin, `gucardona`, on purpose: Claude Code names every skill and agent `<plugin>:<name>`, so Gustavo's all read `gucardona:<name>`. Add new skills and agents to it; do not split it into several plugins. A dependency on a plugin from another marketplace needs that marketplace in `allowCrossMarketplaceDependenciesOn` in `marketplace.json`. The apps' domain is `gupa.dev` and the skills write it where they need an address; if it changes, replace it everywhere in one PR.
 
 ## Writing or changing an agent
 

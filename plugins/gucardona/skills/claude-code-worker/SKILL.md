@@ -32,7 +32,7 @@ systemd timer (every 5 min)
        4. POST 127.0.0.1:81xx/internal/verdicts    {verdicts:[{id…, verdict}]}   → {applied, ignored}
        5. one log line with counts
 <app>@production (hardened unit)  never runs claude itself
-Caddy  <app>.<domain> { respond /internal/* 404; reverse_proxy 127.0.0.1:80xx }
+Caddy  <app>.gupa.dev { respond /internal/* 404; reverse_proxy 127.0.0.1:80xx }
 ```
 
 ## When to use it, and when not
