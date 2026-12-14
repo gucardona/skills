@@ -31,7 +31,8 @@ Every app Gustavo builds is a sibling of **gastos.app**: same stack, same layout
 | Tests | `go test -race` with real SQLite via httptest; Vitest + Testing Library by role and name; Playwright e2e on desktop and Pixel 5 against the real binary ([references/testing.md](references/testing.md)) |
 | Security, CI | actions pinned by SHA, zizmor, CodeQL, golangci-lint with gosec, govulncheck, npm audit, `web/.npmrc` without install scripts, 7-day cooldown on new releases ([references/security.md](references/security.md)) |
 | Deploy | GitHub Actions: tests → build Linux binary → scp to VPS → `remote-deploy.sh` (symlink, restart systemd `<app>@production`, healthz, auto rollback) → smoke test public URL. Caddy in front. No Docker |
-| Git | every change starts from an issue (forms: bug, feature, task) and ends in a PR that says `Closes #N`; branch `feat/…` or `fix/…` from `master`; English Conventional commits (`feat: …`, `fix(web): …`); merge only after CI is green **and Gustavo says so** (merge = production deploy) |
+| Repo settings | `scripts/repo-settings.sh apply|check` sets and audits merge commits only, auto-merge, branch deletion and the `master` ruleset with the CI checks pinned ([references/ops.md](references/ops.md)) |
+| Git | every change starts from an issue (forms: bug, feature, task) and ends in a PR that says `Closes #N`; branch `feat/…` or `fix/…` from `master`; English Conventional commits (`feat: …`, `fix(web): …`); PRs opened by an agent start as drafts and leave draft only when Gustavo approves, which is the approval to merge once CI is green (merge = production deploy) |
 
 Read the reference file for the area you are working on before writing code there:
 
@@ -50,6 +51,7 @@ Read the reference file for the area you are working on before writing code ther
 4. Open the issue, then write the spec in English at `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and get Gustavo's approval before building.
 5. Pick the next free port and the subdomain `<app>.<domain>` ([references/ops.md](references/ops.md)), and add it to the tools site list.
 6. Green locally (all commands in references/ops.md "Before a PR"), PR, wait for Gustavo's ok to merge, watch the deploy and `healthz`.
+7. After the first CI run, Gustavo runs `scripts/repo-settings.sh apply gucardona/<app>.app` (repo settings and the `master` ruleset).
 
 ## Shaping a new app's skeleton
 
@@ -81,7 +83,7 @@ The tools site that links them does not exist yet; when it does, add a row for i
 - **Every app has the full pipeline from its first commit**, the same as gastos: `.github/workflows/ci.yml` with backend, lint, zizmor, vuln, web and e2e jobs, plus `codeql.yml`, on every push and PR, then build and the automatic deploy of `master` with healthz, rollback and the public URL smoke test ([references/ops.md](references/ops.md)). An app without it is not ready for its first PR; do not deploy by hand.
 - **Production data is never reset.** Schema changes are new migration files that only add; never edit `schema.sql` or a published migration; every migration gets its rollback documented and tested ([references/backend.md](references/backend.md)).
 - **Never paste secrets** (API keys, `*_SECRET_KEY`, deploy keys) in chat, code, docs or commits; they live in `/etc/<app>/production.env` (root, 600) and GitHub secrets.
-- **Ask before merging**: merging to `master` deploys to production.
+- **Draft until approved**: an agent opens every PR as a draft and marks it ready only when Gustavo approves; merging to `master` deploys to production.
 - **Tests come with the change**, and e2e tests never depend on today's date (compute dates relative to now, or freeze the server clock in Go tests).
 
 ## Common mistakes
