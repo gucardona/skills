@@ -9,7 +9,7 @@ description: Use when starting, scaffolding, planning or changing any of Gustavo
 
 Every app Gustavo builds is a sibling of **gastos.app**: same stack, same layout, same look, same UX rules, same tests, same deploy. The reference implementation is public: https://github.com/gucardona/gastos.app (locally `C:\Users\Gustavo\dev\gastos.app`).
 
-**`<domain>`** in this skill is the apps' domain, which may change: read the current one from the `PUBLIC_URL` repository variable of gastos.app (`gh variable get PUBLIC_URL --repo gucardona/gastos.app`) and never write it into a skill.
+The apps' domain is **`gupa.dev`**: every app is `https://<app>.gupa.dev`. If it changes, `gh variable get PUBLIC_URL --repo gucardona/gastos.app` has the current one, and the change is one PR that replaces it everywhere in this repo.
 
 **Core principle: copy, don't invent.** When the standard below or the reference repo answers a question (a color, a component, an error format, a deploy step), use that answer. Pick something new only where the reference has nothing, and say so to Gustavo as your call.
 
@@ -49,7 +49,7 @@ Read the reference file for the area you are working on before writing code ther
 2. **Start from the reference repo.** Clone gastos.app into a scratch folder and copy the skeleton (list in references/ops.md "Skeleton to copy"), then rename: Go module, binary, `GASTOS_` env prefix → `<APP>_`, systemd unit, paths, manifest, page title. Delete the finance-specific packages and screens; keep the shell, components, auth, db, middleware, CI, deploy.
 3. **Keep tokens.css, styles.css base rules and the components identical** (copy them; do not restyle). Screens are new; the vocabulary they are built from is not.
 4. Open the issue, then write the spec in English at `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and get Gustavo's approval before building.
-5. Pick the next free port and the subdomain `<app>.<domain>` ([references/ops.md](references/ops.md)), and add it to the tools site list.
+5. Pick the next free port and the subdomain `<app>.gupa.dev` ([references/ops.md](references/ops.md)), and add it to the tools site list.
 6. Green locally (all commands in references/ops.md "Before a PR"), PR, wait for Gustavo's ok to merge, watch the deploy and `healthz`.
 7. After the first CI run, Gustavo runs `scripts/repo-settings.sh apply gucardona/<app>.app` (repo settings and the `master` ruleset).
 
@@ -64,8 +64,9 @@ Read the reference file for the area you are working on before writing code ther
 
 | App | URL | Port | Repo |
 |---|---|---|---|
-| gastos | `https://gastos.<domain>` | 8000 | github.com/gucardona/gastos.app |
-| ofertas | `https://ofertas.<domain>` | 8001 (internal listener 8101) | github.com/gucardona/ofertas.app |
+| gastos | `https://gastos.gupa.dev` | 8000 | github.com/gucardona/gastos.app |
+| ofertas | `https://ofertas.gupa.dev` | 8001 (internal listener 8101) | github.com/gucardona/ofertas.app |
+| fotografia | `https://fotografia.gupa.dev` | 8003 (8002 is taken by another app on the VPS) | github.com/gucardona/fotografia.app |
 
 The tools site that links them does not exist yet; when it does, add a row for it and say here how to add a link.
 

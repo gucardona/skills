@@ -131,7 +131,7 @@ install -m 644 deploy/<app>-review.service deploy/<app>-review.timer /etc/system
 systemctl daemon-reload && systemctl enable --now <app>-review.timer
 ```
 
-Caddy block: `<app>.<domain> { respond /internal/* 404; reverse_proxy 127.0.0.1:80xx }`.
+Caddy block: `<app>.gupa.dev { respond /internal/* 404; reverse_proxy 127.0.0.1:80xx }`.
 
 ## Operating
 
