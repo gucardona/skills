@@ -1,6 +1,6 @@
 {
   "name": "gucardona",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Gustavo's skills and agents: the development workflow (orchestrator, read-only reviewers, Sonnet implementer, Haiku readers) and the standard of his web apps",
   "author": { "name": "gucardona" },
   "dependencies": [
