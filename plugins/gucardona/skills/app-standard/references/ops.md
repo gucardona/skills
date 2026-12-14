@@ -58,11 +58,27 @@ On every push and PR: `backend` (gofmt, vet, race tests), `lint` (golangci-lint,
 - `deploy` may only restart that service: `/etc/sudoers.d/<app>-deploy` with `deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart <app>@production` (check with `visudo -c`). Gustavo runs the one-time root setup from `docs/ops/vdi-setup.md`; write the steps down, never run root commands on the server.
 - Backups: daily local copy by the app; off-site encrypted copy by a separate timer (`docs/ops/backup.md`).
 
+## Repository settings and the `master` ruleset
+
+Every repo of Gustavo's has the same settings, applied by [scripts/repo-settings.sh](../scripts/repo-settings.sh) (needs the GitHub CLI logged in with admin on the repo; it is run on Gustavo's computer, not in a cloud session, which cannot write repository settings):
+
+```bash
+bash scripts/repo-settings.sh apply gucardona/<app>.app     # a new repo; profile app
+bash scripts/repo-settings.sh check gucardona/gastos.app gucardona/ofertas.app gucardona/skills:skills   # drift report, exit 1 if any
+```
+
+- **Settings:** merge commits only (squash and rebase off), auto-merge on, head branches deleted after the merge, "Always suggest updating pull request branches" on.
+- **Ruleset `master`** (template: [assets/ruleset-master.json](../assets/ruleset-master.json), taken from the one in use on fotografia.app): requires a pull request, forbids deleting the branch and force pushes, allows merge commits only, and requires the CI checks, pinned to GitHub Actions, with "require branches to be up to date" on. A check only exists for the picker after it ran once, so apply the ruleset after the first CI run.
+- **Profiles** (`owner/repo:profile`, default `app`): `app` requires zizmor, lint, vuln, web, e2e, build, backend and the two CodeQL jobs (`analyze (go, autobuild)`, `analyze (javascript-typescript, none)`); `skills` requires `validate`. `CHECKS="a;b"` replaces the list for a repo that differs (the separator is `;` because check names contain commas).
+- **Not covered, set by hand:** the `production` environment with required reviewers, deploy secrets and variables (`docs/ops` of the app says which), and the app's own CI file.
+
+When a repo's CI changes job names, change the profile in the script, run `check`, then `apply`.
+
 ## Git and PR flow
 
 - Every change starts from an issue, opened with one of the forms (`1-bug.yml`, `2-feature.yml`, `3-task.yml`; blank issues are off, vulnerabilities go to private reporting). A bug gets steps, expected and actual.
 - Branch from an updated `master`: `feat/<topic>`, `fix/<topic>`, `chore/…`, `docs/…`. Never commit to `master`.
 - Commits in English, Conventional style, subject in lower case describing the effect for the person: `feat: warn before adding a duplicate of the last transaction`, `fix(web): …`, `test(e2e): …`. The body says why and ends with `Refs #N` and the Co-Authored-By trailer the harness gives.
 - PR title in English; the body follows `.github/pull_request_template.md`: `Closes #N`, what changes, why, how it was tested (each suite and its result), risk (migration and rollback, auth or money, screenshots). End with the harness's attribution line.
-- Merge with a merge commit (`gh pr merge N --merge`) only after CI is green **and Gustavo explicitly says to**. Then watch the master run to the end and check `curl https://<app>.<domain>/healthz` → `ok`, and tell Gustavo what to try.
+- An agent opens every PR as a **draft** (`draft: true`) and takes it out of draft only after Gustavo approves it in chat. Ready for review is the approval to merge. Where the repo has an auto-merge workflow, leaving draft turns auto-merge on and the PR merges by itself once the required checks pass; otherwise merge with a merge commit (`gh pr merge N --merge`) after CI is green and that approval. Then watch the master run to the end and check `curl https://<app>.<domain>/healthz` → `ok`, and tell Gustavo what to try.
 - Specs and plans in English under `docs/superpowers/specs/` and `docs/superpowers/plans/` (`YYYY-MM-DD-<topic>…md`), committed, and each lasting decision gets a line in `docs/decisions.md`.

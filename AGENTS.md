@@ -71,6 +71,6 @@ Both run in CI on every push and PR. With the Claude Code CLI, `claude plugin va
 ## Git
 
 - Every change starts from an issue; the PR says `Closes #N`.
-- Branch from `main` (`feat/<skill>`, `fix/<skill>`), Conventional Commits in English (`feat(app-standard): …`) with `Refs #N`, a PR with what changes and how it was tested, merge after green CI and Gustavo's ok.
+- Branch from `main` (`feat/<skill>`, `fix/<skill>`), Conventional Commits in English (`feat(app-standard): …`) with `Refs #N`, a PR with what changes and how it was tested. A PR opened by an agent is a draft; Gustavo's ok takes it out of draft, and it merges once CI is green.
 - Everything in this repo is in English except the pt-BR words and copy the skills teach, and `README.pt-BR.md`.
 - End commits with the Co-Authored-By trailer the harness gives.

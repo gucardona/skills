@@ -45,7 +45,7 @@ Reviewers run in parallel, in one message, each with a short prompt: the issue n
 2. **Design approved** by Gustavo before any code (medium and large).
 3. **Tests first**, and all checks green locally before the PR.
 4. **Reviews answered.** Fix Critical and Important findings with a test that failed first. Put Minor ones in the PR body. A finding you decide not to fix is a ruling: say why in the PR.
-5. **Merge only when Gustavo says so.** Merging to master deploys to production.
+5. **Draft until Gustavo approves.** Open every PR as a draft. Take it out of draft only when Gustavo says so: that is the approval to merge. Merging to master deploys to production.
 
 ## Saving tokens without losing quality
 
